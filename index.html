@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meru County Budget Report - Citizen Guide</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Meru County Budget Report 2025/26</h1>
+            <p>Understanding How Your County Money is Collected and Spent</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">July - September 2025 (First Quarter)</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">💰</div>
+                <div class="title">Total Budget</div>
+                <div class="value">KSh 16.02B</div>
+                <div class="subtitle">Up 15% from last year</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">📈</div>
+                <div class="title">Money Received</div>
+                <div class="value">KSh 3.18B</div>
+                <div class="subtitle">20% of annual target</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">💸</div>
+                <div class="title">Money Spent</div>
+                <div class="value">KSh 1.85B</div>
+                <div class="subtitle">First Quarter spending</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">⚠️</div>
+                <div class="title">Pending Bills</div>
+                <div class="value">KSh 1.29B</div>
+                <div class="subtitle">Outstanding payments</div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('overview')">📊 Overview</button>
+            <button class="tab" onclick="showTab('revenue')">💵 Revenue</button>
+            <button class="tab" onclick="showTab('spending')">📉 Spending</button>
+            <button class="tab" onclick="showTab('projects')">🏗️ Projects</button>
+            <button class="tab" onclick="showTab('issues')">⚠️ Issues</button>
+        </div>
+        
+        <div class="content">
+            <div id="overview" class="tab-content active">
+                <h2 class="section-title">Budget Overview</h2>
+                <div class="chart-container">
+                    <h3>Budget Allocation</h3>
+                    <div class="chart-wrapper"><canvas id="chart1"></canvas></div>
+                </div>
+                <div class="chart-container">
+                    <h3>Revenue Sources</h3>
+                    <div class="chart-wrapper"><canvas id="chart2"></canvas></div>
+                </div>
+            </div>
+            
+            <div id="revenue" class="tab-content">
+                <h2 class="section-title">Revenue Collection</h2>
+                <div class="alert alert-warning">
+                    <h4>⚠️ Collection Below Target</h4>
+                    <p>County collected only <strong>KSh 286M</strong> out of <strong>KSh 1.84B</strong> (16%)</p>
+                </div>
+                <div class="chart-container">
+                    <h3>Top Revenue Sources</h3>
+                    <div class="chart-wrapper"><canvas id="chart3"></canvas></div>
+                </div>
+            </div>
+            
+            <div id="spending" class="tab-content">
+                <h2 class="section-title">Spending Breakdown</h2>
+                <div class="chart-container">
+                    <h3>How Money Was Spent</h3>
+                    <div class="chart-wrapper"><canvas id="chart4"></canvas></div>
+                </div>
+                <div id="deptList"></div>
+            </div>
+            
+            <div id="projects" class="tab-content">
+                <h2 class="section-title">Development Projects</h2>
+                <div class="alert alert-info">
+                    <h4>💰 Total: KSh 265.52M (4% of annual budget)</h4>
+                </div>
+                <div class="chart-container">
+                    <h3>Spending by Sector</h3>
+                    <div class="chart-wrapper"><canvas id="chart5"></canvas></div>
+                </div>
+                <div id="projectList"></div>
+            </div>
+            
+            <div id="issues" class="tab-content">
+                <h2 class="section-title">Key Problems and Solutions</h2>
+                <div class="alert alert-danger">
+                    <h4>1. Pending Bills: KSh 1.29B</h4>
+                    <p>6% are over 3 years old</p>
+                </div>
+                <div class="alert alert-warning">
+                    <h4>2. Low Revenue: Only 16% collected</h4>
+                </div>
+                <div class="alert alert-warning">
+                    <h4>3. High Salary Costs: 38-52%</h4>
+                </div>
+                <div class="info-box" style="background:#f0fdf4">
+                    <h4 style="color:#166534">✅ Solutions</h4>
+                    <ul>
+                        <li>✓ Pay pending bills urgently</li>
+                        <li>✓ Improve revenue collection</li>
+                        <li>✓ Reduce salary spending below 35%</li>
+                        <li>✓ Speed up development projects</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div style="text-align:center;margin-bottom:20px">
+                <p style="font-weight:600">Source: Meru County Treasury</p>
+                <p style="font-size:0.9rem;color:#6b7280">Q1 FY 2025/26 (July-September 2025)</p>
+            </div>
+            <h4 style="text-align:center;margin-bottom:15px">📎 Access Official Documents</h4>
+            <div class="footer-links">
+                <a href="https://cob.go.ke/reports/county-budget-implementation-review-reports/" target="_blank" class="footer-link">
+                    📄 Full Budget Reports
+                </a>
+                <a href="https://www.meru.go.ke/" target="_blank" class="footer-link green">
+                    🌐 Meru County Website
+                </a>
+            </div>
+            <div class="resources">
+                <p style="font-weight:600;margin-bottom:10px">Additional Resources:</p>
+                <ul>
+                    <li>🔗 <a href="https://cob.go.ke" target="_blank">Controller of Budget</a></li>
+                    <li>🔗 <a href="https://www.openbudgets.go.ke" target="_blank">Open Budgets Portal</a></li>
+                    <li>🔗 <a href="https://www.meru.go.ke" target="_blank">Meru County Government</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
